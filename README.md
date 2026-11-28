@@ -18,11 +18,20 @@ reprend les pages 3 à 7 du sujet (Client, Commande, Fournisseur, Produit, Ligne
 ## Installation
 
 ```bash
+# 1. Dépendances PHP
 composer install
+# Optionnel (Ubuntu/Linux si ext-gd manque) :
+# sudo apt install php8.4-gd   OU   composer install --ignore-platform-req=ext-gd
+
+# 2. Configuration de l'environnement
 cp .env.example .env          # Windows : copy .env.example .env
 php artisan key:generate
-php artisan migrate --seed    # crée database/database.sqlite si besoin et ajoute les données de démo
-php artisan storage:link      # pour les images de produits envoyées par l'admin
+
+# 3. Base de données et stockage
+php artisan migrate --seed    # Crée la base SQLite et ajoute les données de démo
+php artisan storage:link      # Rend les images produits accessibles
+
+# 4. Démarrer le serveur
 php artisan serve
 ```
 
