@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
-/** Sign in / sign out with Laravel's standard session authentication. */
+/* Sign in */
 class LoginController extends Controller
 {
     public function create()
